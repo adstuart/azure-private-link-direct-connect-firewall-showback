@@ -50,4 +50,8 @@ Both allowed requests returned a certificate-verified HTTP 200 from the origin. 
 
 **Preview result, not a production recommendation.** Direct Connect is available in selected regions and requires at least two NAT IP configurations per service. The documentation requires a static destination, but the test worked against an Azure Firewall private IP that is dynamically allocated and can change on reallocation. Microsoft does not document this target combination as supported. Confirm support and validate how the design behaves if the destination IP changes before using it in production.
 
+## Published retail pricing
+
+[Azure lists](https://azure.microsoft.com/en-us/pricing/details/private-link/) **$0.675/hour per Direct Connect service** and **$0.01/hour per standard private endpoint**. At 730 hours, one service and one endpoint per spoke cost **$500.05/month per spoke**, before Private Link data processing, Firewall and internet egress. This is public USD retail pricing, not a quote. The [preview](https://learn.microsoft.com/en-us/azure/private-link/configure-private-link-service-direct-connect#limitations) caps Direct Connect at 10 services per region per subscription and does not list UK South.
+
 References: [Direct Connect preview requirements](https://learn.microsoft.com/en-us/azure/private-link/configure-private-link-service-direct-connect#key-requirements), [Private Link Service NAT and approvals](https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview), and [Azure Firewall private IP lifecycle](https://learn.microsoft.com/en-us/troubleshoot/azure/firewall/firewall-known-issues#azure-firewall-standard-known-issues).
